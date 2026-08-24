@@ -19,6 +19,8 @@ public interface empService {
 	
 	public ApiResponse daleteById(Integer id);
 	
+	public ApiResponse getByEmailId(String emailId);
+	
 	
 	
 	

@@ -5,7 +5,9 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -49,8 +51,33 @@ public class EmployeeContoller {
 	      return new ResponseEntity<>(response, HttpStatus.OK);
 	  }
 	  
+	  
+	  @GetMapping("/getEmpById/{id}")
+	  public ResponseEntity<ApiResponse> getById(@PathVariable Integer id)
+	  {
+		  
+		   ApiResponse response= employeeServiceImpl.getById(id);
+		  
+		  return new ResponseEntity<>(response, HttpStatus.OK);
+	  }
+	  
+	  @DeleteMapping("/deleteById/{id}")
+	  public ResponseEntity<ApiResponse> deletedById(@PathVariable Integer id)
+	  {
+		   ApiResponse response= employeeServiceImpl.daleteById(id);
+		 
+		  return new ResponseEntity<>(response, HttpStatus.OK); 
+				  
+	  }
+	  
+	  @GetMapping("/getByEmialId/{EmailId}")
+	  public ResponseEntity<ApiResponse> FindByEmailId(@PathVariable String EmailId) {
+		  
+		  ApiResponse response = employeeServiceImpl.getByEmailId(EmailId);
+		  return new ResponseEntity<>(response, HttpStatus.OK);
+		
+	}
+	  
 	
-	
-	
-
+	  
 }

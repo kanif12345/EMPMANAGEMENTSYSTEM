@@ -2,28 +2,33 @@ package com.example.demo.entiry;
 
 import java.sql.Date;
 
-import org.antlr.v4.runtime.misc.NotNull;
+import com.example.demo.enums.JobRole;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.IdClass;
+
 import jakarta.persistence.Table;
+import lombok.Data;
 
 @Entity
-
+@Data
 @Table(name = "emp")
 public class Employee {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	public Integer empno;
-	
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "emp_id")
+	private Integer empno;
 	
 	public String ename;
 	
-	public String jod;
+	@Enumerated(EnumType.STRING)
+	public JobRole Jobrole;
 	
 	public Integer mgr;
 	
@@ -34,6 +39,10 @@ public class Employee {
 	public Integer comm  ;
 	
 	public Integer deptno;
+	
+	public String emaild;
+	
+	public String password;
 	
 	
 
