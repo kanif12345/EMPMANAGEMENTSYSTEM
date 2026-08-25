@@ -44,6 +44,4 @@ public class Employee {
 	
 	public String password;
 	
-	
-
 }

@@ -3,6 +3,8 @@ package com.example.demo.serviceImpl;
 import java.util.List;
 import java.util.Optional;
 
+import java.util.Arrays;
+
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -12,6 +14,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entiry.Employee;
+import com.example.demo.enums.JobRole;
 import com.example.demo.exception.NotFoundException;
 import com.example.demo.repo.empRepo;
 import com.example.demo.response.ApiResponse;
@@ -120,4 +123,22 @@ public class EmployeeServiceImpl implements empService, UserDetailsService, User
 		// TODO Auto-generated method stub
 		return null;
 	   }
-}
+
+	   @Override
+	   public List<Employee> getByRole(String role) {
+
+	       JobRole jobRole = Arrays.stream(JobRole.values())
+	               .filter(r -> r.name().equalsIgnoreCase(role.trim()))
+	               .findFirst()
+	               .orElseThrow(() -> new NotFoundException("Role not found: " + role));
+
+	       List<Employee> data = empRepo.getByjobrole(jobRole);
+
+	       if (data.isEmpty()) {
+	           throw new NotFoundException("No employees found for role: " + role);
+	       }
+
+	       return data;
+	   }
+
+	   }

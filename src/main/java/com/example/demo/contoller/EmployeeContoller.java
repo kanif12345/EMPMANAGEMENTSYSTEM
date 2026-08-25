@@ -1,6 +1,7 @@
 package com.example.demo.contoller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.entiry.Employee;
+import com.example.demo.enums.JobRole;
 import com.example.demo.response.ApiResponse;
 import com.example.demo.serviceImpl.EmployeeServiceImpl;
 
@@ -75,9 +77,15 @@ public class EmployeeContoller {
 		  
 		  ApiResponse response = employeeServiceImpl.getByEmailId(EmailId);
 		  return new ResponseEntity<>(response, HttpStatus.OK);
-		
+		  
 	}
 	  
-	
+	  @GetMapping("/getByRole/{role}")
+	  public ResponseEntity<List<Employee>> findByRole(@PathVariable String role) 
+	  {
+		  List<Employee> byRole = employeeServiceImpl.getByRole(role);
+		  return new ResponseEntity<>(byRole,HttpStatus.OK);
+		  
+	  }
 	  
 }
