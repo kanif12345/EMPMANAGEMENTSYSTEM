@@ -24,6 +24,8 @@ public interface empService {
 	public ApiResponse getByEmailId(String emailId);
 	
 	public List<Employee> getByRole(String role);
+	
+	public ApiResponse login(Employee employee);
 
 	
 	

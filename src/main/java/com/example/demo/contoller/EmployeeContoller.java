@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.example.demo.configuration.JwtHelper;
 import com.example.demo.entiry.Employee;
 import com.example.demo.enums.JobRole;
 import com.example.demo.response.ApiResponse;
@@ -22,12 +22,15 @@ import com.example.demo.serviceImpl.EmployeeServiceImpl;
 @RestController
 @RequestMapping("/employee")
 public class EmployeeContoller {
+
+    private final JwtHelper jwtHelper;
 	
 	private EmployeeServiceImpl employeeServiceImpl;
 
-	public EmployeeContoller(EmployeeServiceImpl employeeServiceImpl)
+	public EmployeeContoller(EmployeeServiceImpl employeeServiceImpl, JwtHelper jwtHelper)
 	{
 		this.employeeServiceImpl=employeeServiceImpl;
+		this.jwtHelper = jwtHelper;
 	}
 	
 	  @PostMapping("/save")
@@ -86,6 +89,16 @@ public class EmployeeContoller {
 		  List<Employee> byRole = employeeServiceImpl.getByRole(role);
 		  return new ResponseEntity<>(byRole,HttpStatus.OK);
 		  
+	  }
+	  
+	  
+	  
+	  @PostMapping("/login")
+	  public ResponseEntity<ApiResponse> login(@RequestBody Employee employee)
+	  {
+	        ApiResponse login = employeeServiceImpl.login(employee);
+	        
+	     return new ResponseEntity<>(login,login.isStatus() ?  HttpStatus.OK : HttpStatus.UNAUTHORIZED);
 	  }
 	  
 }

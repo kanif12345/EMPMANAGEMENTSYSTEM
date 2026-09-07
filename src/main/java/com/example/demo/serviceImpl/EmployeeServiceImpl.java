@@ -141,4 +141,33 @@ public class EmployeeServiceImpl implements empService, UserDetailsService, User
 	       return data;
 	   }
 
+	   @Override
+	   public ApiResponse login(Employee employee) {
+		
+		   Optional<Employee> byEmaild = empRepo.getByEmaild(employee.emaild);
+		   
+		   
+		 
+		   
+		   
+		  if(byEmaild.isPresent())
+			  
+		  {
+			  Employee employee2 = byEmaild.get();
+			  if(employee.getPassword().equals(employee2.getPassword()))
+			  {
+				  return ApiResponse.builder().status(true).message("Emp login done").build();
+			  }
+			  
+			  throw new NotFoundException("Invalid password: " );
+			 
+		  }
+		  else
+		  {
+			  return ApiResponse.builder().status(false).message("Invalid Emaild").build();
+		  }
+		  
+		
+	   }
+
 	   }
